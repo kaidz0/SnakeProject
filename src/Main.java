@@ -1,7 +1,7 @@
 public class Main {
     public static void main(String[] args) throws Exception {
 
-        Board board = new Board(15, 15);
+        Board board = new Board(15, 20);
         Snake snake = new Snake(new Position(5, 5));
         Food food = new Food(board, snake);
 

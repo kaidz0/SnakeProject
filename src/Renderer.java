@@ -7,6 +7,7 @@ import com.googlecode.lanterna.TerminalPosition;
 
 import java.io.IOException;
 import java.util.Collection;
+import java.util.Random;
 
 public class Renderer {
 
@@ -50,7 +51,10 @@ public class Renderer {
         TerminalPosition leftDownCorner = new TerminalPosition(offsetX - 1, offsetY + board.getHeight());
         TerminalPosition rightDownCorner = new TerminalPosition(offsetX + board.getWidth(), offsetY + board.getHeight());
 
-        graphics.setForegroundColor(TextColor.ANSI.WHITE);
+        Random random = new Random();
+        TextColor.ANSI[] textColors = {TextColor.ANSI.WHITE, TextColor.ANSI.CYAN_BRIGHT};
+
+        graphics.setForegroundColor(textColors[random.nextInt(2)]);
         graphics.drawLine(leftTopCorner, rightTopCorner, '#');
         graphics.drawLine(leftTopCorner, leftDownCorner, '#');
         graphics.drawLine(rightTopCorner, rightDownCorner, '#');

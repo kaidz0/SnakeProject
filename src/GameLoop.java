@@ -5,9 +5,9 @@ import java.io.IOException;
 
 public class GameLoop {
 
-    private final Game game;
+    private Game game;
     private final Renderer renderer;
-
+    private long lastTime;
     private final long tickInterval = 130_000_000L;
 
     private boolean running = true;
@@ -20,7 +20,7 @@ public class GameLoop {
     public void start() throws IOException, InterruptedException {
         renderer.render(game);
 
-        long lastTime = System.nanoTime();
+        lastTime = System.nanoTime();
 
         while (running) {
             handleInput();
@@ -39,7 +39,7 @@ public class GameLoop {
                 lastTime = currentTime;
             }
 
-            Thread.sleep(10);
+            Thread.sleep(3);
         }
     }
 
@@ -75,9 +75,29 @@ public class GameLoop {
 
                             renderer.render(game);
                         }
+                        case 'r' -> {
+                            if (game.getGameState() == Game.GameState.GAME_OVER ||
+                                    game.getGameState() == Game.GameState.WON) {
+
+                                restartGame();
+                                return;
+                            }
+                        }
                     }
                 }
             }
         }
+    }
+
+    private void restartGame() throws IOException {
+        Board board = game.getBoard();
+        Position start = new Position(board.getWidth() / 2, board.getHeight() / 2);
+        Snake snake = new Snake(start);
+        Food food = new Food(board, snake);
+
+        game = new Game(board, snake, food);
+
+        renderer.render(game);
+        lastTime = System.nanoTime();
     }
 }
